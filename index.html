@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cabonline · Organic SoMe Strategy · Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#65C3E9; --black:#000; --white:#fff; --ink2:#9a9a9a; --line:#262626; --panel:#0c0c0c;
+    --ig-text:#000; --ig-sub:#737373; --ig-line:#dbdbdb;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{background:var(--black);color:var(--white);font-family:"Plus Jakarta Sans",system-ui,sans-serif;display:grid;grid-template-columns:240px 400px 1fr;overflow:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* ---------- side menu ---------- */
+  .side{border-right:1px solid var(--line);padding:32px 24px;display:flex;flex-direction:column;gap:28px;overflow:auto;position:relative}
+  .side .logo{width:96px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .side h1{font-size:22px;font-weight:600;line-height:1.25;margin-top:8px}
+  .side h1 span{color:var(--blue)}
+  .guide{position:relative;height:1px;border-top:1px dashed #555;margin:2px 0}
+  .guide::after{content:"";position:absolute;right:30%;top:-6px;width:11px;height:11px;border-radius:50%;background:var(--white)}
+  nav{display:flex;flex-direction:column;gap:6px}
+  .dir{position:relative;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:10px 0;opacity:.45;transition:opacity .2s}
+  .dir:hover{opacity:.8}
+  .dir.active{opacity:1}
+  .dir.active .num::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:7px;vertical-align:1px}
+  .dir .num{font-size:11px;font-weight:600;color:var(--blue);letter-spacing:.08em;text-transform:uppercase}
+  .dir b{display:block;font-weight:400;font-size:13.5px}
+  .dir small{display:block;color:var(--ink2);font-size:12px;margin-top:3px;line-height:1.4}
+  .side .foot{margin-top:auto;font-size:11px;color:#666;line-height:1.5}
+
+  /* ---------- stage ---------- */
+  .stage{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:#fff;order:3}
+  .stage .views{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:4px;background:#f2f2f2;border:1px solid #e3e3e3;border-radius:999px;padding:4px;z-index:5}
+  .stage .views button{padding:8px 16px;border-radius:999px;font-size:13px;font-weight:500;color:#555}
+  .stage .views button.on{background:#000;color:#fff}
+  .hint{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:12px;color:#8a8a8a}
+
+  .phone-wrap{transform-origin:center center}
+  .phone{width:410px;height:864px;border-radius:64px;background:#111;padding:10px;position:relative;
+    box-shadow:0 0 0 2px #2a2a2a,0 0 0 9px #0a0a0a,0 30px 80px rgba(0,0,0,.22)}
+  .phone::before{content:"";position:absolute;right:-12px;top:200px;width:4px;height:90px;border-radius:2px;background:#222}
+  .screen{width:390px;height:844px;border-radius:54px;overflow:hidden;background:#fff;position:relative;color:var(--ig-text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+  .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:35px;border-radius:20px;background:#000;z-index:50}
+  .status{height:50px;display:flex;align-items:center;justify-content:space-between;padding:6px 32px 0 40px;font-weight:600;font-size:15px;position:relative;z-index:40}
+  .status.dark{color:#fff}
+  .status .ic{display:flex;gap:6px;align-items:center}
+  .app{position:absolute;inset:0;display:flex;flex-direction:column}
+  .topbar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex:none}
+  .topbar .t{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .topbar .r{display:flex;gap:20px}
+  .scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .tabbar{height:82px;border-top:1px solid #efefef;display:flex;justify-content:space-around;padding-top:12px;flex:none;background:#fff}
+  .tabbar button{width:44px;height:30px;display:flex;justify-content:center}
+  .tabbar .me{width:26px;height:26px;border-radius:50%;background:#000;display:grid;place-items:center;border:1.5px solid transparent}
+  .tabbar .me.on{border-color:#000;box-shadow:0 0 0 1.5px #fff inset}
+
+  /* avatar */
+  .av{border-radius:50%;background:#000;display:grid;place-items:center;flex:none;overflow:hidden}
+  .av svg{width:72%;height:72%}
+  .ring{padding:2.5px;border-radius:50%;background:conic-gradient(from 200deg,#65C3E9,#1d7fb0,#65C3E9,#bfe9fa,#65C3E9)}
+  .ring>.inner{padding:2.5px;background:#fff;border-radius:50%}
+  .ring.seen{background:#dbdbdb}
+  .ring,.ring>.inner{display:block;line-height:0;width:max-content}
+  .tray .s .ring .av{width:56px;height:56px}
+  .prof .ring .av{width:80px;height:80px}
+
+  /* stories tray */
+  .tray{display:flex;gap:14px;padding:8px 14px 12px;border-bottom:1px solid #efefef;overflow-x:auto;scrollbar-width:none}
+  .tray .s{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;color:#262626;width:70px}
+  .tray .s .av{width:62px;height:62px}
+  .tray .s.you .av{background:#efefef}
+  .tray .plus{position:relative}
+  .tray .plus::after{content:"+";position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#0095f6;color:#fff;border:2px solid #fff;font-size:16px;line-height:15px;text-align:center;font-weight:700}
+
+  /* post */
+  .post{padding-bottom:14px;scroll-margin-top:0}
+  .post.flash{animation:flash 1.2s}
+  @keyframes flash{0%{background:#e8f7fd}100%{background:#fff}}
+  .ph{display:flex;align-items:center;gap:10px;padding:10px 12px}
+  .ph .av{width:32px;height:32px}
+  .ph .n{font-weight:600;font-size:13.5px;line-height:1.15}
+  .ph .n small{display:block;font-weight:400;font-size:11.5px;color:var(--ig-sub)}
+  .ph .more{margin-left:auto;font-weight:700;letter-spacing:1px}
+  .media{position:relative;background:#000;overflow:hidden}
+  .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+  .track::-webkit-scrollbar{display:none}
+  .track img{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block;user-select:none;-webkit-user-drag:none}
+  .count{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:4px 9px;border-radius:12px;font-weight:500}
+  .nav{position:absolute;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.85);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+  .nav.l{left:8px}.nav.r{right:8px}
+  .nav[hidden]{display:none}
+  .reelbadge{position:absolute;top:12px;right:12px}
+  .playbig{position:absolute;inset:0;display:grid;place-items:center}
+  .actions{display:flex;align-items:center;gap:14px;padding:10px 12px 6px;position:relative}
+  .actions .save{margin-left:auto}
+  .dots{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}
+  .dots i.on{background:#0095f6}
+  .likes{padding:0 12px;font-weight:600;font-size:13.5px}
+  .cap{padding:4px 12px 0;font-size:13.5px;line-height:1.4;white-space:pre-line}
+  .cap b{font-weight:600;margin-right:4px}
+  .cap .tag{color:#00376b}
+  .cap .moreb{color:var(--ig-sub)}
+  .cmts,.date{padding:4px 12px 0;color:var(--ig-sub);font-size:13px}
+  .date{font-size:11px;text-transform:uppercase;letter-spacing:.02em}
+  .heart.on path{fill:#ff3040;stroke:#ff3040}
+  .pop{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;transition:transform .25s}
+  .pop.go{transform:translate(-50%,-50%) scale(1)}
+
+  /* profile */
+  .prof{padding:6px 16px 0}
+  .prof .row{display:flex;align-items:center;gap:22px}
+  .prof .av{width:86px;height:86px}
+  .prof .stats{display:flex;flex:1;justify-content:space-around;text-align:center;font-size:13px}
+  .prof .stats b{display:block;font-size:16px}
+  .prof .bio{margin-top:12px;font-size:13.5px;line-height:1.4}
+  .prof .bio b{display:block}
+  .prof .bio a{color:#00376b;font-weight:600;text-decoration:none}
+  .prof .btns{display:flex;gap:6px;margin-top:12px}
+  .prof .btns button{flex:1;background:#efefef;border-radius:8px;padding:7px;font-weight:600;font-size:13.5px}
+  .prof .btns .follow{background:#0095f6;color:#fff}
+  .hl{display:flex;gap:16px;padding:16px 16px 12px;overflow-x:auto;scrollbar-width:none}
+  .hl .h{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px}
+  .hl .h .c{width:62px;height:62px;border-radius:50%;border:1px solid #dbdbdb;padding:3px}
+  .hl .h .c img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .ptabs{display:flex;border-top:1px solid #efefef}
+  .ptabs div{flex:1;display:flex;justify-content:center;padding:10px 0}
+  .ptabs .on{border-bottom:1.5px solid #000}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+  .grid button{position:relative;aspect-ratio:3/4;overflow:hidden;background:#000}
+  .grid img{width:100%;height:100%;object-fit:cover;display:block}
+  .grid .ico{position:absolute;top:6px;right:6px}
+
+  /* full-screen viewers (story / reel) */
+  .full{position:absolute;inset:0;background:#000;z-index:30;display:none;color:#fff}
+  .full.open{display:block}
+  .full img.bg{position:absolute;top:48px;left:0;width:100%;height:693px;object-fit:cover;border-radius:10px}
+  #reel .rshade{bottom:auto;top:400px;height:341px;border-radius:0 0 10px 10px}
+  .bars{position:absolute;top:54px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+  .bars i{flex:1;height:2.5px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+  .bars i b{display:block;height:100%;width:0;background:#fff}
+  .shead{position:absolute;top:66px;left:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:3;font-size:13.5px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .shead .av{width:32px;height:32px;border:1px solid rgba(255,255,255,.3)}
+  .shead small{font-weight:400;opacity:.8}
+  .shead .x{margin-left:auto;font-size:26px;font-weight:300;line-height:1}
+  .tapl,.tapr{position:absolute;top:110px;bottom:90px;z-index:2}
+  .tapl{left:0;width:35%}.tapr{right:0;width:65%}
+  .sfoot{position:absolute;left:12px;right:12px;bottom:28px;display:flex;gap:10px;align-items:center;z-index:3}
+  .sfoot .inp{flex:1;border:1px solid rgba(255,255,255,.6);border-radius:24px;padding:11px 16px;font-size:13.5px;color:rgba(255,255,255,.85)}
+  .rail{position:absolute;right:10px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:20px;z-index:3;font-size:12px;font-weight:600}
+  .rail div{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .rcap{position:absolute;left:14px;right:70px;bottom:40px;z-index:3;font-size:13.5px;line-height:1.4;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .rcap .who{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:8px}
+  .rcap .who .av{width:30px;height:30px}
+  .rcap .fol{border:1px solid rgba(255,255,255,.7);border-radius:8px;padding:3px 10px;font-size:12.5px}
+  .rcap .aud{margin-top:8px;font-size:12.5px;opacity:.9}
+  .rtop{position:absolute;top:58px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:3;font-size:20px;font-weight:700}
+  .rshade{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.65));z-index:1}
+  .rprog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.25);z-index:3}
+  .rprog b{display:block;height:100%;width:0;background:#fff}
+
+  /* ---------- right panel ---------- */
+  .info{order:2;background:#fff;color:#000;padding:32px 8px 32px 32px;overflow:auto;display:flex;flex-direction:column;gap:22px}
+  .info h2{font-size:26px;font-weight:600;line-height:1.15}
+  .info .lead{color:#444;font-size:14px;line-height:1.55}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11.5px;border:1px solid #ddd;border-radius:999px;padding:5px 10px;color:#000}
+  .chip.blue{border-color:var(--blue);background:#eaf7fd}
+  .plist{display:flex;flex-direction:column;gap:8px}
+  .pi{display:flex;gap:12px;align-items:center;text-align:left;padding:10px;border-radius:12px;border:1px solid #ececec;background:#f7f7f7;transition:.2s}
+  .pi:hover{border-color:#cfcfcf}
+  .pi.on{border-color:var(--blue)}
+  .pi img{width:48px;height:60px;object-fit:cover;border-radius:6px;flex:none}
+  .pi b{font-size:13.5px;font-weight:600;display:block}
+  .pi small{font-size:11.5px;color:#777;display:block;margin-top:3px;line-height:1.35}
+  .note{border:1px solid #cdebf7;background:#eef8fc;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.5;color:#000}
+  .note .eyebrow{color:#555;margin-bottom:6px}
+
+  @media (max-width:1100px){body{grid-template-columns:220px 1fr}.info{display:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= SIDE MENU ================= -->
+<aside class="side">
+  <img class="logo" src="img/logo-mark.svg" alt="Cabonline">
+  <div>
+    <h1>Organic SoMe Strategy</h1>
+  </div>
+  <nav id="menu"></nav>
+</aside>
+
+<!-- ================= PHONE ================= -->
+<main class="stage">
+  <div class="views" id="views">
+    <button data-v="feed" class="on">Feed</button>
+    <button data-v="profile">Profile grid</button>
+    <button data-v="stories">Stories</button>
+    <button data-v="reels">Reels</button>
+  </div>
+
+  <div class="phone-wrap" id="phoneWrap">
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="island"></div>
+
+        <!-- feed / profile app -->
+        <div class="app" id="app">
+          <div class="status"><span>9:41</span><span class="ic">
+            <svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.1-1.1A10 10 0 0 0 8 .6 10 10 0 0 0 .9 3.5L2 4.6a8.5 8.5 0 0 1 6-2.4Zm0 3.2c1.4 0 2.7.5 3.7 1.4l1.1-1.1A7 7 0 0 0 8 3.8a7 7 0 0 0-4.8 1.9l1.1 1.1c1-.9 2.3-1.4 3.7-1.4Zm0 3.2c.6 0 1.1.2 1.5.6L8 10.7 6.5 9.2c.4-.4.9-.6 1.5-.6Z"/></svg>
+            <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24" y="4" width="1.5" height="4" rx=".7" opacity=".4"/></svg>
+          </span></div>
+          <div class="topbar" id="topbar"></div>
+          <div class="scroll" id="scroll"></div>
+          <div class="tabbar">
+            <button data-v="feed" title="Home"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
+            <button title="Search"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4" stroke-linecap="round"/></svg></button>
+            <button data-v="reels" title="Reels"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 11 5 3-5 3z" fill="#000"/></svg></button>
+            <button title="Shop"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button>
+            <button data-v="profile" title="Profile"><span class="me" id="meTab"><svg width="16" height="16" viewBox="90 -8 140 130"><use href="#mark"/></svg></span></button>
+          </div>
+        </div>
+
+        <!-- story viewer -->
+        <div class="full" id="story">
+          <img class="bg" id="storyImg" alt="">
+          <div class="bars" id="storyBars"></div>
+          <div class="shead"><span class="av"><svg viewBox="90 -8 140 130"><use href="#mark"/></svg></span>cabonlinegroup <small id="storyAge">2h</small><button class="x" id="storyClose">×</button></div>
+          <button class="tapl" id="storyPrev" aria-label="Previous"></button>
+          <button class="tapr" id="storyNext" aria-label="Next"></button>
+          <div class="sfoot"><div class="inp">Send message</div>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+        </div>
+
+        <!-- reel viewer -->
+        <div class="full" id="reel">
+          <img class="bg" id="reelImg" alt="">
+          <div class="rshade"></div>
+          <div class="rtop"><span>Reels</span><button id="reelClose" style="font-size:28px;font-weight:300;line-height:1">×</button></div>
+          <div class="rail">
+            <div><svg class="heart" id="reelHeart" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span id="reelLikes"></span></div>
+            <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M20 12a8 8 0 1 1-3.1-6.3L21 4l-1.2 4.3A8 8 0 0 1 20 12z" stroke-linejoin="round"/></svg><span id="reelCm"></span></div>
+            <div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div>
+            <div style="font-size:20px;letter-spacing:1px">···</div>
+            <div class="av" style="width:28px;height:28px;border-radius:7px;border:2px solid #fff"><svg viewBox="90 -8 140 130"><use href="#mark"/></svg></div>
+          </div>
+          <div class="rcap"><div class="who"><span class="av"><svg viewBox="90 -8 140 130"><use href="#mark"/></svg></span>cabonlinegroup <span class="fol">Follow</span></div>
+            <div id="reelCap"></div><div class="aud">♫ cabonlinegroup · Original audio</div></div>
+          <div class="rprog"><b id="reelProg"></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hint" id="hint">Swipe or use the arrows on carousels · tap stories to skip · double-click a post to like</div>
+</main>
+
+<!-- ================= INFO PANEL ================= -->
+<aside class="info" id="info"></aside>
+
+<!-- logo mark symbol -->
+<svg width="0" height="0" style="position:absolute">
+  <defs><g id="mark">
+    <path d="M175.738 43.986C174.545 43.986 173.417 44.4502 172.574 45.2933C171.722 46.1365 171.257 47.2639 171.257 48.467C171.257 49.6607 171.722 50.7881 172.574 51.6312C173.417 52.4744 174.545 52.9386 175.738 52.9386H182.768L159.747 75.9218L136.726 52.9386H143.755C144.949 52.9386 146.076 52.4744 146.92 51.6312C147.763 50.7881 148.236 49.6607 148.227 48.467C148.227 47.2733 147.763 46.146 146.91 45.2933C146.067 44.4502 144.94 43.986 143.746 43.986H121.416V66.2776C121.416 67.4712 121.881 68.5986 122.724 69.4418C123.567 70.2849 124.694 70.7491 125.897 70.7491C128.37 70.7491 130.378 68.7407 130.378 66.2776V59.2575L156.412 85.2439C156.412 85.2439 157.833 86.7407 159.737 86.7502C161.642 86.7502 163.044 85.2628 163.063 85.2439L189.096 59.2575V66.2776C189.096 68.7407 191.105 70.7491 193.577 70.7491C194.771 70.7491 195.899 70.2849 196.751 69.4418C197.594 68.5986 198.059 67.4712 198.059 66.2776V43.986H175.729H175.738Z" fill="#65C3E9"/>
+    <path d="M120.257 110.729C119.177 110.729 118.097 110.34 117.244 109.563C104.142 97.6454 96.6295 80.6685 96.6295 62.9906C96.6295 28.26 124.937 0 159.734 0C194.531 0 222.838 28.26 222.838 62.9906C222.838 80.659 215.335 97.6264 202.252 109.544C200.423 111.212 197.591 111.079 195.933 109.251C194.265 107.432 194.398 104.599 196.226 102.941C207.453 92.719 213.895 78.158 213.895 62.9906C213.895 33.1863 189.595 8.93369 159.743 8.93369C129.892 8.93369 105.592 33.1863 105.592 62.9906C105.592 78.1674 112.043 92.7285 123.279 102.96C125.107 104.618 125.24 107.451 123.573 109.27C122.692 110.236 121.479 110.729 120.266 110.729H120.257Z" fill="#65C3E9"/>
+  </g></defs>
+</svg>
+
+<script>
+const MARK = '<svg viewBox="90 -8 140 130"><use href="#mark"/></svg>';
+const ICON = {
+  heart:'<svg class="heart" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+  cm:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-3.1-6.3L21 4l-1.2 4.3A8 8 0 0 1 20 12z"/></svg>',
+  send:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+  save:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg>',
+  multi:'<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M8 3h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M4 7v12a2 2 0 0 0 2 2h12" fill="none" stroke="#fff" stroke-width="2"/></svg>',
+  reel:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="m10 11 5 3-5 3z" fill="#fff"/></svg>',
+  play:'<svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="rgba(0,0,0,.45)"/><path d="m26 20 18 12-18 12z" fill="#fff"/></svg>',
+  chev:d=>`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="${d==='l'?'M15 5 8 12l7 7':'m9 5 7 7-7 7'}"/></svg>`,
+  dm:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.9" stroke-linejoin="round"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>'
+};
+const im = f => 'img/' + f + '.jpg';
+
+/* ---------- content ---------- */
+const THEMES = [
+  {id:0, num:'All', name:'All posts in January', short:'All four themes together, as one common Cabonline presence.',
+   lead:'Four recurring themes, one per week in January. Together they make one common Cabonline presence on Instagram, Facebook and LinkedIn, built in the approved post system.',
+   series:[], channels:['Instagram','Facebook','LinkedIn']},
+  {id:1, num:'01', name:'Made simple', week:'Week 1', short:'The app in action: book, track, book for someone else, pay.',
+   lead:'Short, useful and repeatable. Built on the app how-to footage we already have, and every post ends with one clear action: get the app.',
+   series:['60 seconds in the app','Did you know'], channels:['Instagram','Facebook']},
+  {id:2, num:'02', name:'We move the Nordics', week:'Week 2', short:'Scale, reach and the leading role. Numbers, cities and fleet.',
+   lead:'Confident, never boastful. One number or one city at a time, always with local faces, so scale feels human.',
+   series:['Nordic numbers','Cities we move'], channels:['Instagram','LinkedIn']},
+  {id:3, num:'03', name:'People behind the wheel', week:'Week 3', short:'Drivers and passengers with local faces. The human side.',
+   lead:'Real drivers, real routes, real advice. Stories invite followers to ask questions, and the answers become the next episode.',
+   series:['Meet the driver','Behind the wheel tips'], channels:['Instagram','Facebook']},
+  {id:4, num:'04', name:'Keeping society moving', week:'Week 4', short:'School runs, care journeys and business trips. Proof of purpose.',
+   lead:'The journeys that matter most. Purpose stories for everyone, proof points for public sector and B2B decision makers.',
+   series:['Every journey counts','Proof points'], channels:['LinkedIn','Facebook']},
+];
+
+const P = [
+  {id:'t1-reel', theme:1, kind:'reel', imgs:['t1-reel'], title:'60 seconds in the app · Ep. 01', fmt:'Reel 9:16', ch:'Instagram Reels · Facebook', age:'3d', likes:412, cm:27,
+   cap:'Booking for your mum, a colleague, or a friend who lands late? You can do it for them in the Cabonline app. Here is how, in 60 seconds.\n\nEpisode 1 of “60 seconds in the app”. Open the app and try it.', tags:'#Cabonline #WeMoveTheNordics'},
+  {id:'t1-car', theme:1, kind:'carousel', ratio:'1/1', imgs:['t1-car1','t1-car2','t1-car3'], title:'Did you know · Follow your taxi live', fmt:'Carousel 1:1 · 3 slides', ch:'Instagram · Facebook', age:'2d', likes:286, cm:14,
+   cap:'Did you know you can follow your taxi live on the map, from the moment you book until it is at your door? Swipe to see how it works, and download the Cabonline app to try it on your next ride.', tags:'#Cabonline #WeMoveTheNordics'},
+  {id:'t1-story', theme:1, kind:'story', tray:'App tips', imgs:['t1-story'], title:'Story poll · Booked for someone else?', fmt:'Story 9:16 · poll + link sticker', ch:'Instagram · Facebook Stories', age:'5h',
+   note:'Poll sticker plus link sticker to the app. Answers tell us which app feature to explain in the next episode.'},
+
+  {id:'t2-car', theme:2, kind:'carousel', ratio:'1/1', imgs:['t2-car1','t2-car2','t2-car3','t2-car4'], title:'Nordic numbers · What it takes', fmt:'Carousel 1:1 · 4 slides', ch:'Instagram · LinkedIn document', age:'6d', likes:538, cm:31,
+   cap:'Every day, thousands of rides keep the Nordics moving: to work, to school, to care and home again. Here is what that looks like in numbers.\n\nNordic numbers is a recurring series: every month, one fact about scale and impact.', tags:'#Cabonline #WeMoveTheNordics',
+   note:'Figures come from approved posts. One fleet number to be confirmed with Cabonline before publishing.'},
+  {id:'t2-oslo', theme:2, kind:'post', ratio:'4/5', imgs:['t2-oslo'], title:'Cities we move · Oslo', fmt:'Static 4:5', ch:'Instagram · LinkedIn', age:'5d', likes:347, cm:19,
+   cap:'Oslo moves fast, and so do we. From early meetings in Bjørvika to late arrivals at Gardermoen, our local drivers know the city by heart.\n\nCities we move: one city a month, with local faces. Next up: Stockholm.', tags:'#Cabonline #Oslo #WeMoveTheNordics'},
+
+  {id:'t3-driver', theme:3, kind:'post', ratio:'4/5', imgs:['t3-driver'], title:'Meet the driver · Anna', fmt:'Static 4:5', ch:'Instagram · Facebook', age:'9d', likes:701, cm:58,
+   cap:'Meet Anna. Anna has been driving in Stockholm since 2014 and knows the city by heart, from the first school runs to the last flight home.\n\nWhat is the one thing you would ask your driver? Tell us below.', tags:'#Cabonline #MeetTheDriver',
+   note:'Name, city and quote are examples. We feature real drivers, photographed on a shoot day in each country.'},
+  {id:'t3-story', theme:3, kind:'story', tray:'Drivers', imgs:['t3-story1','t3-story2'], title:'Stories · 3 questions for Anna', fmt:'Story sequence 9:16 · question sticker', ch:'Instagram · Facebook Stories', age:'8h',
+   note:'Extends the Meet the driver post. Ends with a question sticker; the answers become content for the next episode.'},
+  {id:'t3-tips', theme:3, kind:'carousel', ratio:'1/1', imgs:['t3-tips1','t3-tips2'], title:'Behind the wheel tips · Winter', fmt:'Carousel 1:1', ch:'Instagram · Facebook', age:'8d', likes:463, cm:22,
+   cap:'Our drivers spend every day on Nordic winter roads. Here are their tips for a smoother ride when it is cold and dark outside. Save this for the next snowy morning.', tags:'#Cabonline #WinterTips',
+   note:'Full carousel has three tips, each signed by a real driver. Tips 02 and 03 still to be written.'},
+
+  {id:'t4-care', theme:4, kind:'post', ratio:'1/1', imgs:['t4-care'], title:'Every journey counts · Care', fmt:'Static 1:1', ch:'LinkedIn · Facebook', age:'12d', likes:892, cm:41,
+   cap:'For many people, a ride is the way to the doctor, to rehab or to see family. Every day, our drivers make care journeys across the Nordics with patience, time and a helping hand at the door.\n\nThis is what keeping society moving means to us.', tags:'#Cabonline #WeMoveTheNordics'},
+  {id:'t4-school', theme:4, kind:'post', ratio:'1/1', imgs:['t4-school'], title:'Every journey counts · School', fmt:'Static 1:1', ch:'LinkedIn · Facebook', age:'13d', likes:655, cm:26,
+   cap:'Before the first lesson, before the first bell: for many children, the school day starts with us. Safe, familiar and on time, every day.', tags:'#Cabonline #WeMoveTheNordics',
+   note:'Check which countries and contracts we can name.'},
+  {id:'t4-case', theme:4, kind:'post', ratio:'1/1', imgs:['t4-case'], title:'Proof points · Case template', fmt:'Static 1:1 or LinkedIn document', ch:'LinkedIn', age:'14d', likes:214, cm:9,
+   cap:'How do you keep thousands of school and care journeys on time, every day? One customer, one quote, one number.\n\nProof points: real cases from the public sector and business.', tags:'#Cabonline #PublicSector',
+   note:'Template: quote, number and photo come from an approved customer case.'},
+];
+
+/* ---------- state ---------- */
+let theme = 1, view = 'feed', activePost = null;
+const $ = s => document.querySelector(s);
+const postsOf = t => t === 0 ? P : P.filter(p => p.theme === t);
+const fmtN = n => n.toLocaleString('en-US');
+
+/* ---------- side menu ---------- */
+function renderMenu(){
+  $('#menu').innerHTML = [...THEMES.slice(1), THEMES[0]].map(t => `
+    <button class="dir ${t.id===theme?'active':''}" data-t="${t.id}">
+      <span class="num">${t.id?'Week 0'+t.id:'Overview'}</span>
+      <b>${t.name}</b>
+    </button>`).join('');
+  $('#menu').querySelectorAll('.dir').forEach(b => b.onclick = () => { theme = +b.dataset.t; activePost = null; render(); });
+}
+
+/* ---------- info panel ---------- */
+function renderInfo(){
+  const t = THEMES[theme], ps = postsOf(theme);
+  const cur = P.find(p => p.id === activePost);
+  $('#info').innerHTML = `
+    <div><div class="eyebrow">${t.week ? t.week + ' · Theme ' + t.num : 'Overview'}</div><h2 style="margin-top:8px">${t.name}</h2></div>
+    <p class="lead">${t.lead}</p>
+    <div class="chips">${t.channels.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+    <div><div class="eyebrow" style="margin-bottom:10px">Posts · ${ps.length}</div>
+    <div class="plist">${ps.map(p=>`
+      <button class="pi ${p.id===activePost?'on':''}" data-p="${p.id}"><img src="${im(p.imgs[0])}" alt="">
+      <span><b>${p.title}</b><small>${p.fmt}<br>${p.ch}</small></span></button>`).join('')}</div></div>
+    ${cur && cur.note ? `<div class="note"><div class="eyebrow">Note · ${cur.title}</div>${cur.note}</div>` : ''}`;
+  $('#info').querySelectorAll('.pi').forEach(b => b.onclick = () => openPost(b.dataset.p));
+}
+
+/* ---------- phone views ---------- */
+function topbar(kind){
+  $('#topbar').innerHTML = kind === 'profile'
+    ? `<span class="t" style="font-size:20px">cabonlinegroup <svg width="15" height="15" viewBox="0 0 24 24" style="vertical-align:-1px"><path fill="#0095f6" d="m12 1 2.6 2.2 3.4-.4.9 3.3 3 1.7-1.3 3.2 1.3 3.2-3 1.7-.9 3.3-3.4-.4L12 23l-2.6-2.2-3.4.4-.9-3.3-3-1.7L3.4 13 2.1 9.8l3-1.7.9-3.3 3.4.4z"/><path d="m8 12 3 3 5-6" stroke="#fff" stroke-width="2.2" fill="none"/></svg></span><span class="r" style="font-size:22px">≡</span>`
+    : `<span class="t">Feed</span><span class="r">${ICON.heart}${ICON.dm}</span>`;
+}
+
+function feedPostHTML(p){
+  const multi = p.imgs.length > 1;
+  const ratio = p.kind === 'reel' ? '4/5' : p.ratio;
+  const media = p.kind === 'reel'
+    ? `<div class="track"><img src="${im(p.imgs[0])}" style="object-position:center 8%" alt=""></div><span class="reelbadge">${ICON.reel}</span><span class="playbig">${ICON.play}</span>`
+    : `<div class="track">${p.imgs.map(f=>`<img src="${im(f)}" alt="">`).join('')}</div>
+       ${multi?`<span class="count">1/${p.imgs.length}</span><button class="nav l" hidden>${ICON.chev('l')}</button><button class="nav r">${ICON.chev('r')}</button>`:''}`;
+  const short = p.cap.split('\n')[0];
+  return `<article class="post" id="post-${p.id}" data-p="${p.id}">
+    <div class="ph"><span class="av">${MARK}</span><span class="n">cabonlinegroup<small>${p.kind==='reel'?'Original audio':'Sweden · Norway · Finland'}</small></span><span class="more">···</span></div>
+    <div class="media" style="aspect-ratio:${ratio}">${media}
+      <svg class="pop" width="96" height="96" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#fff"/></svg></div>
+    <div class="actions"><button class="lk">${ICON.heart}</button>${ICON.cm}${ICON.send}
+      ${multi?`<span class="dots">${p.imgs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span>`:''}<span class="save">${ICON.save}</span></div>
+    <div class="likes"><span class="lc">${fmtN(p.likes)}</span> likes</div>
+    <div class="cap"><b>cabonlinegroup</b><span class="ct">${short}</span> <button class="moreb">more</button></div>
+    <div class="cmts">View all ${p.cm} comments</div>
+    <div class="date">${p.age==='2d'?'2 days ago':p.age.replace('d',' days ago')}</div>
+  </article>`;
+}
+
+function renderFeed(){
+  topbar('feed');
+  const ps = postsOf(theme);
+  const feed = ps.filter(p => p.kind !== 'story');
+  const stories = ps.filter(p => p.kind === 'story');
+  $('#scroll').innerHTML = `
+    <div class="tray">
+      <div class="s you"><span class="plus"><span class="ring seen"><span class="inner"><span class="av" style="width:62px;height:62px;background:#efefef"></span></span></span></span>Your story</div>
+      ${stories.length ? stories.map(s=>`<button class="s" data-story="${s.id}"><span class="ring"><span class="inner"><span class="av">${MARK}</span></span></span>${s.tray}</button>`).join('')
+        : `<div class="s"><span class="ring seen"><span class="inner"><span class="av">${MARK}</span></span></span>cabonline</div>`}
+    </div>
+    ${feed.map(feedPostHTML).join('')}
+    <div style="padding:26px;text-align:center;color:#737373;font-size:13px">You're all caught up</div>`;
+  $('#scroll').scrollTop = 0;
+  wireFeed();
+}
+
+function wireFeed(){
+  $('#scroll').querySelectorAll('[data-story]').forEach(b => b.onclick = () => openStory(b.dataset.story));
+  $('#scroll').querySelectorAll('.post').forEach(el => {
+    const p = P.find(x => x.id === el.dataset.p);
+    const track = el.querySelector('.track');
+    const l = el.querySelector('.nav.l'), r = el.querySelector('.nav.r');
+    const go = d => track.scrollBy({left: d * track.clientWidth, behavior:'smooth'});
+    if (l) l.onclick = () => go(-1);
+    if (r) r.onclick = () => go(1);
+    if (p.imgs.length > 1) track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      el.querySelector('.count').textContent = `${i+1}/${p.imgs.length}`;
+      el.querySelectorAll('.dots i').forEach((d,k) => d.classList.toggle('on', k===i));
+      l.hidden = i === 0; r.hidden = i === p.imgs.length - 1;
+    });
+    if (p.kind === 'reel') el.querySelector('.media').onclick = () => openReel(p.id);
+    const like = () => {
+      const h = el.querySelector('.lk .heart'); const on = !h.classList.contains('on');
+      h.classList.toggle('on', on); el.querySelector('.lc').textContent = fmtN(p.likes + (on?1:0));
+    };
+    el.querySelector('.lk').onclick = like;
+    el.querySelector('.media').ondblclick = () => {
+      if (!el.querySelector('.lk .heart').classList.contains('on')) like();
+      const pop = el.querySelector('.pop'); pop.classList.add('go'); setTimeout(()=>pop.classList.remove('go'), 650);
+    };
+    const mb = el.querySelector('.moreb');
+    mb.onclick = () => { el.querySelector('.ct').innerHTML = p.cap.replace(/\n/g,'<br>') + `<br><br><span class="tag">${p.tags}</span>`; mb.remove(); };
+  });
+  // highlight the post in view
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting && e.intersectionRatio > .55 && activePost !== e.target.dataset.p){ activePost = e.target.dataset.p; renderInfo(); }
+  }), {root: $('#scroll'), threshold:[.55]});
+  $('#scroll').querySelectorAll('.post').forEach(el => io.observe(el));
+}
+
+function renderProfile(){
+  topbar('profile');
+  const ps = postsOf(theme).filter(p => p.kind !== 'story');
+  const all = P.filter(p => p.kind !== 'story');
+  const hl = [['60 sec','t1-reel'],['App','t1-car2'],['Numbers','t2-car2'],['Cities','t2-oslo'],['Drivers','t3-driver'],['Winter','t3-tips1']];
+  $('#scroll').innerHTML = `
+    <div class="prof">
+      <div class="row"><span class="ring"><span class="inner"><span class="av">${MARK}</span></span></span>
+        <div class="stats"><div><b>${all.length}</b>posts</div><div><b>4,812</b>followers</div><div><b>38</b>following</div></div></div>
+      <div class="bio"><b>Cabonline</b>We move the Nordics 🚕 Sweden · Norway · Finland<br>Book your ride in the Cabonline app ↓<br><a>cabonline.com/sv</a></div>
+      <div class="btns"><button class="follow">Follow</button><button>Message</button><button style="flex:0 0 38px">⌄</button></div>
+    </div>
+    <div class="hl">${hl.map(([n,f])=>`<div class="h"><div class="c"><img src="${im(f)}" alt=""></div>${n}</div>`).join('')}</div>
+    <div class="ptabs"><div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></div><div>${ICON.reel.replace(/#fff/g,'#737373').replace('fill="#737373"','fill="#737373"')}</div><div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#737373" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="11" r="3"/><path d="M7 20c1-3 3-4 5-4s4 1 5 4"/></svg></div></div>
+    <div class="grid">${(theme===0?all:ps).slice().reverse().map(p=>`<button data-p="${p.id}"><img src="${im(p.imgs[0])}" alt="">${p.imgs.length>1?`<span class="ico">${ICON.multi}</span>`:p.kind==='reel'?`<span class="ico">${ICON.reel}</span>`:''}</button>`).join('')}</div>`;
+  $('#scroll').scrollTop = 0;
+  $('#scroll').querySelectorAll('.grid button').forEach(b => b.onclick = () => openPost(b.dataset.p));
+}
+
+/* ---------- story viewer ---------- */
+let sQueue = [], sIdx = 0, sTimer = null, sStart = 0; const S_DUR = 5000;
+function openStory(id){
+  const pool = postsOf(theme).filter(p => p.kind === 'story');
+  const list = (pool.length ? pool : P.filter(p => p.kind === 'story'));
+  sQueue = list.flatMap(p => p.imgs.map(f => ({p, f})));
+  sIdx = Math.max(0, sQueue.findIndex(q => q.p.id === id));
+  $('#story').classList.add('open'); $('#app').style.visibility='hidden';
+  setStatusDark(true); showStory();
+}
+function showStory(){
+  const q = sQueue[sIdx]; if (!q) return closeStory();
+  $('#storyImg').src = im(q.f); $('#storyAge').textContent = q.p.age;
+  $('#storyBars').innerHTML = sQueue.map((_,i)=>`<i><b style="width:${i<sIdx?100:0}%"></b></i>`).join('');
+  activePost = q.p.id; renderInfo();
+  cancelAnimationFrame(sTimer); sStart = performance.now();
+  const bar = $('#storyBars').children[sIdx].firstChild;
+  const tick = now => { const k = Math.min(1,(now - sStart)/S_DUR); bar.style.width = k*100+'%'; if (k<1) sTimer = requestAnimationFrame(tick); else { sIdx++; showStory(); } };
+  sTimer = requestAnimationFrame(tick);
+}
+function closeStory(){ cancelAnimationFrame(sTimer); $('#story').classList.remove('open'); $('#app').style.visibility=''; setStatusDark(false); if (view==='stories') setView('feed'); }
+$('#storyNext').onclick = () => { sIdx++; showStory(); };
+$('#storyPrev').onclick = () => { sIdx = Math.max(0, sIdx-1); showStory(); };
+$('#storyClose').onclick = closeStory;
+
+/* ---------- reel viewer ---------- */
+let rTimer = null, rList = [], rIdx = 0;
+function openReel(id){
+  rList = P.filter(p => p.kind === 'reel'); rIdx = Math.max(0, rList.findIndex(p => p.id === id));
+  const p = rList[rIdx]; if (!p) return;
+  $('#reelImg').src = im(p.imgs[0]);
+  $('#reelLikes').textContent = fmtN(p.likes); $('#reelCm').textContent = p.cm;
+  $('#reelCap').innerHTML = p.cap.split('\n')[0] + ` <span style="opacity:.8">${p.tags}</span>`;
+  $('#reel').classList.add('open'); $('#app').style.visibility='hidden'; setStatusDark(true);
+  activePost = p.id; renderInfo();
+  const t0 = performance.now(); cancelAnimationFrame(rTimer);
+  const tick = now => { $('#reelProg').style.width = (((now-t0)%60000)/600)+'%'; rTimer = requestAnimationFrame(tick); };
+  rTimer = requestAnimationFrame(tick);
+}
+function closeReel(){ cancelAnimationFrame(rTimer); $('#reel').classList.remove('open'); $('#app').style.visibility=''; setStatusDark(false); if (view==='reels') setView('feed'); }
+$('#reelClose').onclick = closeReel;
+$('#reelHeart').onclick = e => { const h = e.currentTarget; h.classList.toggle('on'); const p = rList[rIdx]; $('#reelLikes').textContent = fmtN(p.likes + (h.classList.contains('on')?1:0)); };
+
+function setStatusDark(d){
+  // status bar sits inside #app; for full-screen viewers draw a light one on top
+  let s = $('#screen .status.dark');
+  if (d && !s){ s = document.querySelector('.status').cloneNode(true); s.classList.add('dark'); s.style.position='absolute'; s.style.left=0; s.style.right=0; s.style.zIndex=45; s.querySelectorAll('svg').forEach(v=>v.style.fill='#fff'); $('#screen').appendChild(s); }
+  if (!d && s) s.remove();
+}
+
+/* ---------- navigation ---------- */
+function openPost(id){
+  const p = P.find(x => x.id === id); if (!p) return;
+  if (theme !== 0 && p.theme !== theme){ theme = p.theme; renderMenu(); }
+  activePost = id;
+  if (p.kind === 'story') return openStory(id);
+  if (p.kind === 'reel' && view !== 'feed'){ return openReel(id); }
+  if (view !== 'feed'){ view = 'feed'; syncViewButtons(); renderFeed(); }
+  const el = document.getElementById('post-' + id);
+  if (el){ $('#scroll').scrollTo({top: el.offsetTop - 94, behavior:'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  renderInfo();
+}
+function syncViewButtons(){
+  document.querySelectorAll('#views button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
+  $('#meTab').classList.toggle('on', view === 'profile');
+}
+function setView(v){
+  if ($('#story').classList.contains('open')) { cancelAnimationFrame(sTimer); $('#story').classList.remove('open'); }
+  if ($('#reel').classList.contains('open')) { cancelAnimationFrame(rTimer); $('#reel').classList.remove('open'); }
+  $('#app').style.visibility=''; setStatusDark(false);
+  view = v; syncViewButtons();
+  if (v === 'profile') renderProfile();
+  else renderFeed();
+  if (v === 'stories'){ const s = postsOf(theme).find(p=>p.kind==='story') || P.find(p=>p.kind==='story'); openStory(s.id); }
+  if (v === 'reels'){ const r = postsOf(theme).find(p=>p.kind==='reel') || P.find(p=>p.kind==='reel'); openReel(r.id); }
+}
+document.querySelectorAll('[data-v]').forEach(b => b.onclick = () => setView(b.dataset.v));
+document.addEventListener('keydown', e => {
+  if ($('#story').classList.contains('open')){ if (e.key==='ArrowRight'){sIdx++;showStory();} if (e.key==='ArrowLeft'){sIdx=Math.max(0,sIdx-1);showStory();} if (e.key==='Escape') closeStory(); }
+  else if ($('#reel').classList.contains('open') && e.key==='Escape') closeReel();
+});
+
+function render(){
+  renderMenu();
+  if (view === 'stories' || view === 'reels') view = 'feed';
+  setView(view);
+  renderInfo();
+}
+
+/* fit phone to viewport */
+function fit(){ const st = $('.stage'); const k = Math.min(1, (st.clientHeight - 130) / 884, (st.clientWidth - 40) / 430); $('#phoneWrap').style.transform = `scale(${k})`; }
+addEventListener('resize', fit);
+render(); fit();
+</script>
+</body>
+</html>
